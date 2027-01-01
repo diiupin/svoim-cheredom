@@ -75,7 +75,7 @@ function toggle(t,s,g){
  const won=[settle(t.id,T<=t.d+g.buf)];let lateW=wishOf(t.id)?.late;
  if(!was&&stageDone(s)){won.push(settle(s.id,T<=stageDue(s)+g.buf));lateW=lateW||wishOf(s.id)?.late}
  save();render();const w=won.filter(Boolean);
- if(w.length){buzz('ok');open(`<div class="win"><div class="sun">${ic.bun}</div><h2 id="sh">${w.length>1?'Две плюшки твои':'Плюшка твоя'}</h2><p>${w.map(x=>`<b>${esc(x.t)}</b>`).join('<br>')}</p><p class="mute">Сделано вовремя. Порадуй себя, это часть плана.</p></div><button class="btn" data-a="close">Забираю</button>${w.filter(x=>x.u).map(x=>`<button class="btn txt" data-a="golink" data-id="${x.id}">${w.length>1?'Открыть: '+esc(x.t):'Открыть ссылку на плюшку'}</button>`).join('')}`)}
+ if(w.length){buzz('ok');open(`<div class="win"><div class="sun pic">${ic.cin}</div><h2 id="sh">${w.length>1?'Две плюшки твои':'Плюшка твоя'}</h2><p>${w.map(x=>`<b>${esc(x.t)}</b>`).join('<br>')}</p><p class="mute">Сделано вовремя. Порадуй себя, это часть плана.</p></div><button class="btn" data-a="close">Забираю</button>${w.filter(x=>x.u).map(x=>`<button class="btn txt" data-a="golink" data-id="${x.id}">${w.length>1?'Открыть: '+esc(x.t):'Открыть ссылку на плюшку'}</button>`).join('')}`)}
  else if(lateW)toast('Шаг сделан. Плюшка ждёт нового шага, назначь её во вкладке «Плюшки»');
  else if(wordy(g).p==1)open(`<div class="win"><div class="sun">${ic.path}</div><h2 id="sh">Ты в точке Б</h2><p>${esc(g.title)}</p><p class="mute">Все шаги пройдены. Всё пришло своим чередом.</p></div><button class="btn" data-a="close">Полюбоваться</button>`);
 }

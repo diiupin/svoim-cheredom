@@ -188,3 +188,5 @@ body.canfull:not(.wide) .top{flex-wrap:wrap}body.canfull:not(.wide) .goal{flex:1
 .pr .en+.en{text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:4px}
 .pr .en+.en span{text-decoration:inherit;padding-block:6px}
 dialog .f+div>.btn{margin-top:24px}
+.win .pic{background:none;width:168px;height:168px}.win .cin{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 14px rgba(122,62,40,.2))}
+.win p{text-wrap:balance}
