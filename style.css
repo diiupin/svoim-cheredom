@@ -1,7 +1,7 @@
 @font-face{font-family:"Inter Tight";src:url(assets/InterTight-Regular.woff2);font-weight:400;font-display:swap}
 @font-face{font-family:"Inter Tight";src:url(assets/InterTight-Medium.woff2);font-weight:500;font-display:swap}
 @font-face{font-family:Sexsmith;src:url(assets/Sexsmith.woff);font-display:swap}
-:root{color-scheme:light;--bg:#fffbf7;--top:#ffe6f1;--mid:#fff8fb;--ink:#2c0d02;--mute:#76564b;--rose:#ed8db9;--blush:#ffd6e9;--lilac:#ffe1ee;--pink:#ffe8f2;--blue:#e3f0fc;--gold:#ffeaf3;--line:rgba(44,13,2,.11);
+:root{color-scheme:light;--bg:#fffbf7;--top:#ffe6f1;--mid:#fff8fb;--ink:#2c0d02;--mute:#76564b;--rose:#ed8db9;--blush:#ffd6e9;--lilac:#ffe1ee;--pink:#ffe8f2;--blue:#e0effe;--gold:#ffeaf3;--line:rgba(44,13,2,.11);
 --head:Sexsmith,"Cormorant Garamond",Georgia,serif;
 --st:max(env(safe-area-inset-top),calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px)));--sb:max(env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px))}
 *{box-sizing:border-box;min-width:0}
