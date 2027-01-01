@@ -10,6 +10,8 @@ body{margin:0;color:var(--ink);font:16px/1.4 "Inter Tight",system-ui,sans-serif;
 button,input,textarea,select{font:inherit;color:inherit;letter-spacing:inherit}
 button{border:0;padding:0;background:none;cursor:pointer;touch-action:manipulation;text-align:inherit}
 :focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+/* окно и карта получают фокус сами, рамка им не нужна; кнопкам она остаётся для клавиатуры */
+dialog:focus,.mapw:focus{outline:0}
 h1,h2,h3,p,ul{margin:0;padding:0}
 h1,h2,h3{font-family:var(--head);font-weight:400;letter-spacing:-.01em;text-wrap:balance;overflow-wrap:break-word}
 h2{font-size:38px;line-height:.98}h3{font-size:27px;line-height:1.02}
@@ -44,7 +46,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 .done .ck i{background:#f8c3d1;border-color:#ee9fb6;box-shadow:0 0 14px 3px #fbd3de}.done .ck i svg{opacity:1}
 .bd{padding:14px 0 14px 6px;width:100%;display:block}.bd span{display:block;line-height:1.3}.done .bd>span:first-child{color:var(--mute);text-decoration:line-through;text-decoration-color:rgba(118,86,75,.4)}
 .mt{display:flex!important;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:14px;color:var(--mute)}.mt>span{display:inline-flex;align-items:center;gap:6px}
-.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px rgba(44,13,2,.14)}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;background:var(--c)}
 .gift{color:#9c2f57}.gift svg{width:15px;height:15px}
 .stage{margin-top:12px;border-radius:26px;background:#fff;overflow:hidden}
 .stage>summary{list-style:none;display:block;padding:20px 20px 18px;cursor:pointer}.stage>summary::-webkit-details-marker{display:none}
@@ -54,11 +56,11 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 
 /* поля */
 label.f,.f{display:block;margin-top:20px}.f>span{display:block;font-weight:500;margin-bottom:4px}.f>small{display:block;font-size:14px;color:var(--mute);margin-bottom:8px}
-input,textarea,select{width:100%;min-height:50px;padding:13px 16px;border:1px solid transparent;border-radius:18px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:16px;line-height:1.4;appearance:none}
+input,textarea,select{width:100%;min-height:50px;padding:13px 16px;border:0;border-radius:18px;background:#f9edee;transition:background-color .2s;font-size:16px;line-height:1.4;appearance:none}
 textarea{resize:none;field-sizing:content;min-height:78px}
-input:focus,textarea:focus,select:focus{outline:0;box-shadow:0 0 0 1.5px #eea4ba,0 0 22px 2px rgba(247,196,210,.6)}
+input:focus,textarea:focus,select:focus{outline:0;background-color:#fbdfe6}
 ::placeholder{color:#8f746a;opacity:1}
-select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232c0d02' stroke-width='1.6'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right 14px center/18px no-repeat;padding-right:42px}
+select{background:#f9edee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%232c0d02' stroke-width='1.6'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") right 14px center/18px no-repeat;padding-right:42px}
 .dm{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:24px;background:var(--lilac)}
 .seg.g2{grid-auto-flow:row;grid-template-columns:1fr 1fr}
@@ -69,8 +71,8 @@ select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 /* мастер */
 .wiz{padding:calc(14px + var(--st)) 20px 0;min-height:100dvh;background:radial-gradient(90% 260px at 75% 0,#fde6e0,transparent),radial-gradient(90% 300px at 10% 0,#fbd9e4,transparent)}
 .wz{display:flex;align-items:center;margin-bottom:22px}.wz ol{flex:1;display:flex;align-items:center;margin:0 44px 0 0;padding:0;list-style:none;justify-content:center}
-.wz li{width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px #efb3c5}.wz li+li{margin-left:26px;position:relative}.wz li+li::before{content:"";position:absolute;right:15px;top:5px;width:18px;height:1.5px;background:#f5cfda}
-.wz li.on{background:#fff;box-shadow:0 0 0 1.5px #ee9fb6,0 0 14px 5px #fbd3de}
+.wz li{width:11px;height:11px;border-radius:50%;background:#fff}.wz li+li{margin-left:26px;position:relative}.wz li+li::before{content:"";position:absolute;right:15px;top:5px;width:18px;height:1.5px;background:#f5cfda}
+.wz li.on{background:#e795ad}
 .wiz h1{font-size:48px;line-height:.95}.wiz h1+p{margin-top:10px}
 .foot{position:sticky;bottom:0;margin:28px -20px 0;padding:16px 20px calc(18px + var(--sb));background:linear-gradient(transparent,var(--bg) 26%)}
 .ed{margin-top:16px;padding:16px;border-radius:26px;background:#fff}.ed input{box-shadow:none;background:none;padding:10px 4px;border-radius:8px}.ed .ttl{font:400 25px/1.1 var(--head);min-height:44px;flex:1}
@@ -138,7 +140,7 @@ dialog .x{position:absolute;right:12px;top:14px}dialog h2{padding-right:44px}dia
 [data-l=m] .ly:not(.m),[data-l=c] .ly:not(.c),[data-l=w] .ly:not(.w){opacity:.16}
 [data-l=c] .bands{opacity:.5}[data-l=w] .lb{opacity:1}
 .mapf{display:flex;justify-content:space-between;gap:16px;align-items:start;min-height:52px}.mapf .link{flex:none}.mapf .key{margin-top:12px;gap:8px 18px}.mapf .key:has(.chip){gap:8px;margin-top:8px}.mapf .key b{font-weight:500;color:var(--ink)}
-.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line)}.chip svg{width:17px;height:17px;color:#8a3a55;flex:none}.chip.got{background:#f8dfe5}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:22px;background:#f9edee;color:var(--ink)}.chip svg{width:17px;height:17px;color:#8a3a55;flex:none}.chip.got{background:#f8dfe5}
 .abd summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;cursor:pointer;list-style:none}.abd summary::-webkit-details-marker{display:none}.abd summary svg{width:22px;transition:transform .2s}.abd[open] summary svg{transform:rotate(180deg)}.abd .ab{margin-top:14px}
 .wide .mapsec{padding-top:0}.wide .mapw{height:clamp(340px,54vh,620px)}
 @container (min-width:640px){.maph{grid-template-columns:minmax(0,1fr) 380px;align-items:start}}
