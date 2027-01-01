@@ -122,7 +122,7 @@ dialog .x{position:absolute;right:12px;top:14px}dialog h2{padding-right:44px}dia
 .wide main{container-type:inline-size;min-height:100dvh;padding:0 calc(var(--ed) - 20px)}
 .wide main.v-steps,.wide main.v-cycle,.wide main.v-wish{padding-bottom:64px}
 .wide main.v-wiz{padding-inline:max(20px,calc(50vw - 340px))}.wide main.v-welcome{padding:0}
-.wide nav{left:auto;right:var(--ed);top:calc(22px + var(--st));bottom:auto;transform:none;width:470px}
+.wide nav{left:auto;right:calc(var(--ed) + 64px);top:calc(22px + var(--st));bottom:auto;transform:none;width:470px}
 .wide nav button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 8px;font-size:15px}
 .wide .stages{padding:14px 20px 0}.wide .wiz{background:none;padding-top:28px}.wide .hd{font-size:60px}.wide main .pad:has(>.hd){padding-top:20px!important}
 
@@ -151,7 +151,7 @@ dialog .x{position:absolute;right:12px;top:14px}dialog h2{padding-right:44px}dia
 .goal{flex:1}.goal button{display:flex;align-items:flex-end;gap:8px;text-align:left}.goal button svg{flex:none;width:24px;height:24px;margin-bottom:6px}
 .top h1{font-size:clamp(36px,10.9vw,52px);line-height:.94}.top .sub{margin-top:8px;color:var(--mute)}.top .ic{background:rgba(255,255,255,.7)}
 .top+.mapsec{padding-top:0}
-.wide .top{align-items:center;padding:calc(20px + var(--st)) 510px 22px 20px;background:none;min-height:96px}.wide .top .goal{flex:0 1 auto}.wide .top h1{font-size:clamp(42px,4vw,62px)}.wide .top .sub{margin-top:5px}
+.wide .top{align-items:center;padding:calc(20px + var(--st)) 574px 22px 20px;background:none;min-height:96px}.wide .top .goal{flex:0 1 auto}.wide .top h1{font-size:clamp(42px,4vw,62px)}.wide .top .sub{margin-top:5px}
 /* полоса с тропой */
 .scn{position:relative;padding:44px 0 0}.scn>div{position:relative;z-index:1;padding:0 20px}.scn>*+.scene{margin-top:2px;height:auto;aspect-ratio:4/3;-webkit-mask:linear-gradient(transparent,#000 9%,#000 86%,transparent);mask:linear-gradient(transparent,#000 9%,#000 86%,transparent)}
 .wide .scn{margin:0 calc(20px - var(--ed))}.wide .scn>div{padding:0 var(--ed)}.wide .scn>*+.scene{margin-top:-76px;aspect-ratio:1.9;-webkit-mask:linear-gradient(transparent,#000 10%);mask:linear-gradient(transparent,#000 10%)}
@@ -181,3 +181,6 @@ body.canfull:not(.wide) .top{flex-wrap:wrap}body.canfull:not(.wide) .goal{flex:1
 .hot{display:none}.mapw[data-l=c] .hot{display:inline}
 .wl{position:relative;display:grid}.w.has{padding-right:70px}.wu{position:absolute;right:12px;top:50%;margin-top:-23px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#f8e6ec;color:#8a3a55}.wu svg{width:20px;height:20px}
 .link.go{display:inline-flex;align-items:center;gap:8px}.link.go[hidden]{display:none}.link.go svg{width:18px;height:18px}.err{font-size:14px;color:#9c2f57;margin-top:6px}.err:empty{display:none}
+/* выход из примера и настройки в правом верхнем углу */
+.top .goal .own{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 20px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px}
+.wide .top .set{position:fixed;z-index:5;right:var(--ed);top:calc(22px + var(--st));width:54px;height:54px;background:rgba(255,253,251,.9);box-shadow:0 6px 34px rgba(224,122,154,.22)}
